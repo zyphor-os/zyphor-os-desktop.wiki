@@ -6,8 +6,11 @@ The Zyphor OS Wiki is the community knowledge base for Zyphor OS — a Linux dis
 
 Here you can find documentation, guides, release information, development resources, troubleshooting information, and community discussions.
 
-== 📰 News ==
-https://zyphor-os.github.io/news/
+== Official Links ==
 
-== 🌐 Documentation ==
-https://zyphor-os.github.io
+Github: https://github.com/zyphor-os/zyphor-os-desktop
+Wiki: https://github.com/zyphor-os/zyphor-os-desktop/wiki
+News: https://zyphor-os.github.io/news/
+
+Discord Server: https://discord.gg/WbHTnz3AS
+Facebook Page: https://www.facebook.com/profile.php?id=61573426796629
