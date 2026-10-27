@@ -1,0 +1,250 @@
+= Linux Boot Process =
+
+The '''Linux boot process''' is everything that happens from the moment you press the power button until your Linux system is ready to use.
+
+Think of it like opening a restaurant in the morning. First, the building gets power, then the manager arrives, the kitchen is prepared, the staff gets ready, and finally the restaurant opens for customers.
+
+Linux goes through a similar sequence when starting the computer.
+
+== The Basic Boot Process ==
+
+A simplified Linux boot process looks like this:
+
+'''1. Power On'''
+
+↓
+
+'''2. BIOS / UEFI'''
+
+↓
+
+'''3. Bootloader'''
+
+↓
+
+'''4. Linux Kernel'''
+
+↓
+
+'''5. Initramfs'''
+
+↓
+
+'''6. Init System'''
+
+↓
+
+'''7. System Services'''
+
+↓
+
+'''8. Login / Desktop'''
+
+Each stage prepares the system for the next stage.
+
+== 1. Power On ==
+
+When you press the power button, the computer's hardware starts receiving power.
+
+The CPU begins executing instructions provided by the computer's firmware.
+
+At this point, Linux itself has not started yet.
+
+== 2. BIOS / UEFI ==
+
+The computer's '''BIOS''' or '''UEFI''' firmware initializes the basic hardware needed to start the computer.
+
+It may check and initialize components such as:
+
+* CPU
+* RAM
+* Storage devices
+* Keyboard
+* Display
+* Other hardware
+
+The firmware then looks for something that can start an operating system.
+
+== 3. Bootloader ==
+
+The firmware starts the '''bootloader'''.
+
+On many Linux systems, the bootloader is '''GRUB'''.
+
+The bootloader's job is to find and load the Linux kernel and other files required for startup.
+
+For example, GRUB may load:
+
+<code>/boot/vmlinuz</code>
+
+and:
+
+<code>/boot/initramfs</code>
+
+The bootloader can also provide a menu that allows the user to select an operating system or a specific kernel.
+
+== 4. Linux Kernel ==
+
+After the bootloader loads it, the '''Linux kernel''' starts running.
+
+The kernel is the core of the operating system.
+
+It begins initializing and managing important parts of the computer, including:
+
+* CPU
+* Memory
+* Hardware devices
+* Device drivers
+* Processes
+* Filesystems
+
+The kernel then prepares the system for userspace.
+
+== 5. Initramfs ==
+
+The '''initramfs''' is an initial temporary filesystem loaded into memory during the early boot process.
+
+It contains programs, scripts, drivers, and other files that may be required before the real root filesystem can be accessed.
+
+For example, the initramfs may help the kernel:
+
+* Find the root filesystem.
+* Load required drivers.
+* Unlock encrypted storage.
+* Prepare storage devices.
+* Perform early system initialization.
+
+Once the real root filesystem is ready, the system can continue starting.
+
+== 6. Init System ==
+
+After the kernel has initialized the basic system environment, the '''init system''' becomes responsible for starting userspace services.
+
+On modern Linux distributions such as Zyphor OS, '''systemd''' commonly performs this role.
+
+The init system normally becomes:
+
+<code>PID 1</code>
+
+It begins starting the services required by the operating system.
+
+== 7. System Services ==
+
+The init system starts various background services.
+
+Depending on the system, these may include:
+
+* Networking
+* Login services
+* Bluetooth
+* Audio
+* Printing
+* Storage management
+* Desktop services
+* Other background processes
+
+These services prepare the system for normal use.
+
+== 8. Login and Desktop ==
+
+Once the important services are running, the system can provide a login screen or directly start a desktop environment.
+
+The user can then log in and start using applications such as:
+
+* Web browsers
+* Terminals
+* Office applications
+* Games
+* Development tools
+
+At this point, the normal Linux desktop experience is ready.
+
+== A Simple Way to Remember ==
+
+Think about starting a school in the morning:
+
+'''BIOS / UEFI'''
+Opens the school building.
+
+↓
+
+'''Bootloader'''
+Finds the right classroom and prepares it.
+
+↓
+
+'''Linux Kernel'''
+Starts managing the building and its resources.
+
+↓
+
+'''Initramfs'''
+Prepares everything needed before the school fully opens.
+
+↓
+
+'''Init System'''
+The school administrator starts the important services.
+
+↓
+
+'''System Services'''
+Teachers and staff prepare their classrooms.
+
+↓
+
+'''Login / Desktop'''
+The students arrive and the school is ready.
+
+== Why Does Linux Need So Many Steps? ==
+
+Starting a modern operating system is complicated because the computer has many different pieces that need to work together.
+
+The boot process separates these responsibilities into different stages.
+
+Each stage prepares the system for the next one.
+
+This makes it easier to:
+
+* Initialize different hardware.
+* Load the correct kernel.
+* Prepare storage.
+* Start system services.
+* Handle different boot configurations.
+* Support different hardware and operating system setups.
+
+== Checking the Boot Process ==
+
+After Linux has started, you can use several commands to learn what happened during boot.
+
+To see kernel messages:
+
+<pre>
+dmesg
+</pre>
+
+To see systemd boot information:
+
+<pre>
+systemd-analyze
+</pre>
+
+To see how long different parts of the boot process took:
+
+<pre>
+systemd-analyze blame
+</pre>
+
+To see the current kernel version:
+
+<pre>
+uname -r
+</pre>
+
+These commands can help you understand and troubleshoot the Linux startup process.
+
+== In Simple Words ==
+
+<blockquote>
+'''The Linux boot process is a chain of events that starts with the computer's firmware, loads the bootloader, starts the Linux kernel, prepares the initial filesystem, starts the init system and system services, and finally provides the user with a working Linux system.'''
+</blockquote>
