@@ -1,0 +1,141 @@
+== What is systemd? ==
+
+'''systemd''' is one of the first things that starts when a Linux computer turns on. You can think of it as the '''manager of the computer'''.
+
+Imagine that your computer is a big house. When you wake up, someone needs to:
+
+* Turn on the lights.
+* Open the doors.
+* Start the water.
+* Make sure everything is working.
+* Keep watching things while you are using the house.
+
+systemd does something similar for Linux. It starts important programs and services, makes sure they keep running, and helps the operating system manage them.
+
+=== What does systemd do? ===
+
+When you press the power button, Linux needs to start many things before you can use the desktop. systemd helps organize this process.
+
+For example, it can:
+
+* Start system services.
+* Stop services when the computer shuts down.
+* Restart services that have stopped unexpectedly.
+* Start services in the correct order.
+* Manage background programs.
+* Keep track of running services.
+* Schedule certain tasks.
+
+=== What is a service? ===
+
+A '''service''' is a program that runs in the background.
+
+For example, a web server can run as a service. You normally don't need to open it like a regular application because it works quietly in the background.
+
+You can ask systemd to start or stop a service.
+
+For example:
+
+<code>sudo systemctl start apache2</code>
+
+This tells systemd:
+
+<code>"Hey systemd, please start Apache for me."</code>
+
+=== Checking a service ===
+
+You can check whether a service is running with:
+
+<code>systemctl status apache2</code>
+
+You might see information such as whether the service is:
+
+* '''active''' — the service is running.
+* '''inactive''' — the service is stopped.
+* '''failed''' — something went wrong.
+
+=== Starting and stopping services ===
+
+To start a service:
+
+<code>sudo systemctl start SERVICE</code>
+
+To stop a service:
+
+<code>sudo systemctl stop SERVICE</code>
+
+To restart a service:
+
+<code>sudo systemctl restart SERVICE</code>
+
+For example:
+
+<code>sudo systemctl restart apache2</code>
+
+This tells systemd to stop Apache and start it again.
+
+=== Starting a service automatically ===
+
+Sometimes you want a service to start automatically whenever the computer boots.
+
+You can enable it with:
+
+<code>sudo systemctl enable SERVICE</code>
+
+For example:
+
+<code>sudo systemctl enable apache2</code>
+
+You can also start it immediately and enable it for future boots:
+
+<code>sudo systemctl enable --now apache2</code>
+
+=== A simple way to remember ===
+
+Think of systemd as a '''school principal'''.
+
+The principal does not personally do every job in the school. Instead, the principal tells different people what needs to happen and makes sure everything is running properly.
+
+In the same way, systemd does not do everything on your Linux computer. Instead, it '''manages many of the services and tasks that Linux needs'''.
+
+<blockquote>
+'''In simple words:''' systemd is the manager that helps Linux start, stop, and take care of important background services.
+</blockquote>
+
+=== Common systemctl commands ===
+
+'''Check a service'''
+
+<code>systemctl status SERVICE</code>
+
+Checks whether a service is running.
+
+'''Start a service'''
+
+<code>sudo systemctl start SERVICE</code>
+
+Starts a service immediately.
+
+'''Stop a service'''
+
+<code>sudo systemctl stop SERVICE</code>
+
+Stops a running service.
+
+'''Restart a service'''
+
+<code>sudo systemctl restart SERVICE</code>
+
+Stops and starts the service again.
+
+'''Enable a service'''
+
+<code>sudo systemctl enable SERVICE</code>
+
+Makes the service start automatically when Linux boots.
+
+'''Disable a service'''
+
+<code>sudo systemctl disable SERVICE</code>
+
+Prevents the service from automatically starting when Linux boots.
