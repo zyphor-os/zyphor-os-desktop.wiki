@@ -1,0 +1,90 @@
+= GRUB EFI Installation Failure During Zyphor OS Installation =
+
+During the installation of Zyphor OS, some users may encounter the following error while installing the GRUB boot loader:
+
+<p style="color: orange">Error: GRUB installation failed The grub-efi-amd64 package failed to install into /target/. Without the GRUB boot loader, the installed system will not boot.</p>
+
+
+
+== Cause ==
+<img width="800" height="450" alt="800px-GRUB-EFI-installation-failure-during-Zyphor-OS-installation" src="https://github.com/user-attachments/assets/276a8946-bde9-45e8-9cf6-eccf5dbeeade" />
+
+
+This error generally occurs when the installer is unable to install the EFI version of GRUB into the target system.
+
+Common causes include:
+
+No EFI System Partition (ESP) was created.
+The EFI System Partition is not formatted as FAT32.
+The EFI System Partition is not mounted at <code>/boot/efi</code>.
+The installation media was booted in Legacy/CSM mode instead of UEFI mode.
+The disk partitioning scheme does not match the boot mode.
+An existing EFI System Partition has filesystem or configuration problems.
+
+== Recommended Partition Layout ==
+
+For a UEFI installation, a typical Zyphor OS partition layout is:
+
+<pre>
+Partition Disk
+├── EFI System Partition
+│   ├── Filesystem: FAT32
+│   ├── Size: 300–512 MB
+│   └── Mount Point: /boot/efi
+│
+└── Root Partition
+    ├── Filesystem: ext4
+    └── Mount Point: /
+</pre>
+
+The EFI System Partition should have the <code>esp</code> flag enabled.
+
+== Check Boot Mode ==
+
+Before installation, verify that the Zyphor OS installation media was booted in UEFI mode.
+
+The firmware boot menu should normally show an entry similar to:
+
+<pre> UEFI: Zyphor OS USB </pre>
+
+Avoid booting the installer through a Legacy/CSM entry when performing a UEFI installation.
+
+== EFI Partition Mounting ==
+
+During installation, the EFI System Partition should be mounted under the target system:
+
+<pre> /target/boot/efi </pre>
+
+Conceptually, the installer should have:
+
+<pre> mount /dev/<root-partition> /target mount /dev/<efi-partition> /target/boot/efi </pre>
+
+The exact device names depend on the user's partition layout.
+
+== GRUB Installation ==
+
+For an x86_64 UEFI installation, GRUB can be installed using:
+
+<pre> grub-install \ --target=x86_64-efi \ --efi-directory=/boot/efi \ --bootloader-id=Zyphor \ --recheck </pre>
+
+The installer should ensure that the EFI System Partition is available before attempting to install <code>grub-efi-amd64</code>.
+
+== Troubleshooting ==
+
+If the error continues to occur:
+
+Verify that the system was booted in UEFI mode.
+
+Verify that an EFI System Partition exists.
+
+Verify that the ESP is FAT32.
+
+Verify that the ESP has the <code>esp</code> flag.
+
+Verify that the ESP is mounted at <code>/boot/efi</code>.
+
+Check whether the target filesystem is mounted correctly at <code>/target</code>.
+
+Review the installer logs for the exact GRUB installation error.
+
+<p style="color: gold">Note: Do not manually reinstall GRUB before checking the partitioning and EFI mount configuration. The underlying problem is often that the installer cannot access the EFI System Partition correctly.</p>
