@@ -1,0 +1,119 @@
+= Legacy v2 Package Repository Removal =
+
+'''Effective October 5, 2026, Zyphor OS has officially removed support for the legacy v2 package repository.'''
+
+The previous repository configuration:
+
+<code>deb https://zyphor-os.github.io/v2-ada-lovelace stable main</code>
+
+has now been '''fully removed''' and is no longer maintained or available for package updates.
+
+== New LTS Repository ==
+
+Zyphor OS v2 "Ada Lovelace" LTS packages are now provided through the reorganized LTS repository:
+
+<code>deb https://zyphor-os.github.io/ada-lovelace-lts ada-lovelace main</code>
+
+The new structure uses the '''Ada Lovelace LTS codename''' directly in the repository path and distribution name, providing a cleaner and more scalable structure for future Zyphor OS LTS releases.
+
+== What This Means ==
+
+The old <code>v2-ada-lovelace</code> repository is now considered '''legacy'''.
+
+* The old repository will no longer receive package updates.
+* The old repository is no longer supported.
+* Packages should no longer be retrieved from the old repository.
+* Systems still configured to use the old repository should migrate to the new LTS repository.
+* Future LTS releases will follow the new codename-based repository structure.
+
+The transition was originally announced on '''August 19, 2026'''. After a transition period, the legacy repository has now been completely retired.
+
+== Updating an Existing Installation ==
+
+Users running Zyphor OS can perform a system upgrade using:
+
+<code>sudo zyphor system upgrade</code>
+
+Alternatively, the standard APT commands can be used:
+
+<code>sudo apt update && sudo apt upgrade</code>
+
+The Zyphor OS repository configuration package will handle the transition to the new LTS package repository structure automatically.
+
+== Repository Structure Going Forward ==
+
+The new repository organization is designed around Zyphor OS '''LTS releases and their codenames'''.
+
+For Ada Lovelace LTS, the repository now follows this structure:
+
+<code>https://zyphor-os.github.io/ada-lovelace-lts</code>
+
+with the distribution name:
+
+<code>ada-lovelace</code>
+
+This structure will make it easier for the Zyphor OS project to maintain multiple LTS releases while keeping each release's package repository clearly separated.
+
+== Legacy Repository Status ==
+
+{| class="wikitable"
+! Repository !! Status
+|-
+| <code>v2-ada-lovelace</code> || '''Removed / Unsupported'''
+|-
+| <code>ada-lovelace-lts</code> || '''Active LTS Repository'''
+|}
+
+'''The legacy v2 repository is now permanently retired.'''
+
+Users are strongly encouraged to ensure their systems are using the new <code>ada-lovelace-lts</code> repository.
+
+== How to Manually Change the Repository Link ==
+
+If the repository configuration package did not update your sources automatically, you can change the repository link by hand.
+
+'''1.''' Open the Zyphor OS repository file:
+
+<pre>
+sudo nano /etc/apt/sources.list.d/zyphor.list
+</pre>
+
+'''2.''' Replace the old legacy line:
+
+<pre>
+deb https://zyphor-os.github.io/v2-ada-lovelace stable main
+</pre>
+
+with the new LTS line:
+
+<pre>
+deb https://zyphor-os.github.io/ada-lovelace-lts ada-lovelace main
+</pre>
+
+'''3.''' Save and exit nano by pressing <code>Ctrl</code> + <code>O</code>, then <code>Enter</code>, then <code>Ctrl</code> + <code>X</code>.
+
+'''4.''' Refresh the package lists and upgrade:
+
+<pre>
+sudo apt update && sudo apt upgrade
+</pre>
+
+=== Alternative: One-Line Method ===
+
+To overwrite the file without opening an editor:
+
+<pre>
+echo "deb https://zyphor-os.github.io/ada-lovelace-lts ada-lovelace main" | sudo tee /etc/apt/sources.list.d/zyphor.list
+</pre>
+
+Then run <code>sudo apt update</code> as shown above.
+
+=== Verifying the Change ===
+
+To confirm the new repository is in use:
+
+<pre>
+cat /etc/apt/sources.list.d/zyphor.list
+</pre>
+
+The output should contain only the <code>ada-lovelace-lts</code> line. If <code>apt update</code> still reports errors for <code>v2-ada-lovelace</code>, check that no other file in <code>/etc/apt/sources.list.d/</code> or <code>/etc/apt/sources.list</code> still references the old repository.
