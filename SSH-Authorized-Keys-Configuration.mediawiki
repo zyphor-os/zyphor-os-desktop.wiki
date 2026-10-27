@@ -1,0 +1,430 @@
+This guide explains how to configure <code>~/.ssh/authorized_keys</code> to allow secure SSH authentication using public keys instead of passwords.
+
+SSH public-key authentication is commonly used for remote server administration, automated deployments, Git servers, and other systems where secure, passwordless authentication is required.
+
+== 1. Understanding SSH Keys ==
+
+SSH authentication normally uses two related keys:
+
+'''Private key''' — Stored securely on the client computer. It should never be shared.
+'''Public key''' — Can be safely copied to the remote server.
+
+The public key is stored in the remote user's:
+
+<code>~/.ssh/authorized_keys</code>
+
+When an SSH client connects, the server uses the public key in <code>authorized_keys</code> to verify that the client possesses the corresponding private key.
+
+'''Important:''' Never upload or share your private key. Only the public key should be placed on the server.
+
+== 2. Generate an SSH Key Pair ==
+
+On the client computer, generate an SSH key pair using Ed25519:
+
+<code>ssh-keygen -t ed25519</code>
+
+You will be asked where to save the key.
+
+The default location is usually:
+
+<code>~/.ssh/id_ed25519</code>
+
+The public key will be stored as:
+
+<code>~/.ssh/id_ed25519.pub</code>
+
+You may also be asked to enter a passphrase.
+
+Using a passphrase is recommended because it provides additional protection if the private key file is ever obtained by someone else.
+
+== 3. View the Public Key ==
+
+Display your public key with:
+
+<code>cat ~/.ssh/id_ed25519.pub</code>
+
+The output should look similar to:
+
+<code>ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... username@computer</code>
+
+Copy the entire line.
+
+'''Do not copy the private key:'''
+
+<code>~/.ssh/id_ed25519</code>
+
+Only copy:
+
+<code>~/.ssh/id_ed25519.pub</code>
+
+== 4. Create the SSH Directory on the Server ==
+
+Log in to the remote server using your existing authentication method.
+
+Create the <code>.ssh</code> directory:
+
+<code>mkdir -p ~/.ssh</code>
+
+Set the correct permissions:
+
+<code>chmod 700 ~/.ssh</code>
+
+The directory should only be accessible by the user.
+
+== 5. Create the authorized_keys File ==
+
+Create the authorized keys file:
+
+<code>touch ~/.ssh/authorized_keys</code>
+
+Set the appropriate permissions:
+
+<code>chmod 600 ~/.ssh/authorized_keys</code>
+
+The file should be readable and writable only by the account owner.
+
+== 6. Add the Public Key to authorized_keys ==
+
+Open the file:
+
+<code>nano ~/.ssh/authorized_keys</code>
+
+Paste the complete public key into the file.
+
+For example:
+
+<code>ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx user@computer</code>
+
+Each public key must normally be placed on its own line.
+
+Multiple users or computers can have different public keys in the same <code>authorized_keys</code> file.
+
+For example:
+
+<code>ssh-ed25519 AAAAC3... user1@computer
+ssh-ed25519 AAAAC3... user2@computer
+ssh-rsa AAAAB3... legacy@computer</code>
+
+Save the file and exit.
+
+== 7. Automatically Copy a Public Key ==
+
+Instead of manually editing <code>authorized_keys</code>, you can use <code>ssh-copy-id</code>.
+
+From the client computer, run:
+
+<code>ssh-copy-id username@server</code>
+
+For example:
+
+<code>ssh-copy-id admin@192.168.1.100</code>
+
+The command will copy the client's public key to the remote user's <code>~/.ssh/authorized_keys</code> file.
+
+After this, try connecting:
+
+<code>ssh admin@192.168.1.100</code>
+
+== 8. Specify a Particular SSH Key ==
+
+If your private key is not stored in the default location, specify it using the <code>-i</code> option:
+
+<code>ssh -i ~/.ssh/my_server_key username@server</code>
+
+For example:
+
+<code>ssh -i ~/.ssh/zyphor_server admin@example.com</code>
+
+== 9. Set Correct Ownership ==
+
+The <code>.ssh</code> directory and <code>authorized_keys</code> file must belong to the correct user.
+
+Check their ownership:
+
+<code>ls -ld ~/.ssh</code>
+
+<code>ls -l ~/.ssh/authorized_keys</code>
+
+If necessary, change ownership:
+
+<code>sudo chown -R "$USER":"$USER" ~/.ssh</code>
+
+'''Note:''' When managing another user's SSH configuration as root, replace <code>$USER</code> with the actual username.
+
+For example:
+
+<code>sudo chown -R username /home/username/.ssh</code>
+
+== 10. Configure the SSH Server ==
+
+The SSH server configuration is usually located at:
+
+<code>/etc/ssh/sshd_config</code>
+
+Open the configuration file:
+
+<code>sudo nano /etc/ssh/sshd_config</code>
+
+Make sure public-key authentication is enabled:
+
+<code>PubkeyAuthentication yes</code>
+
+The SSH server normally checks:
+
+<code>~/.ssh/authorized_keys</code>
+
+for authorized public keys.
+
+If the server uses a different location, the <code>AuthorizedKeysFile</code> directive can be configured:
+
+<code>AuthorizedKeysFile .ssh/authorized_keys</code>
+
+'''Important:''' Do not disable password authentication until you have successfully tested SSH key authentication. Otherwise, you may lock yourself out of the server.
+
+== 11. Test the SSH Configuration ==
+
+Before restarting the SSH service, check the configuration:
+
+<code>sudo sshd -t</code>
+
+If there are no errors, the command normally produces no output.
+
+If an error is reported, fix the configuration before restarting SSH.
+
+== 12. Restart the SSH Service ==
+
+After verifying the configuration, restart the SSH server:
+
+<code>sudo systemctl restart ssh</code>
+
+On some distributions, the service may use a different name:
+
+<code>sudo systemctl restart sshd</code>
+
+You can check the service status with:
+
+<code>sudo systemctl status ssh</code>
+
+== 13. Test Key-Based Authentication ==
+
+From the client computer, connect to the server:
+
+<code>ssh username@server</code>
+
+For example:
+
+<code>ssh admin@192.168.1.100</code>
+
+If the key is correctly configured, SSH should authenticate using the private key.
+
+If your private key has a passphrase, SSH may ask you to enter that passphrase.
+
+== 14. Troubleshooting ==
+
+=== Permission Denied ===
+
+If SSH reports:
+
+<code>Permission denied (publickey)</code>
+
+check the permissions:
+
+<code>chmod 700 ~/.ssh</code>
+
+<code>chmod 600 ~/.ssh/authorized_keys</code>
+
+Also verify ownership:
+
+<code>ls -ld ~/.ssh</code>
+
+<code>ls -l ~/.ssh/authorized_keys</code>
+
+=== Verify the Public Key ===
+
+Make sure the public key on the client matches the key stored on the server.
+
+Display the client's public key:
+
+<code>cat ~/.ssh/id_ed25519.pub</code>
+
+Then check the server:
+
+<code>cat ~/.ssh/authorized_keys</code>
+
+The complete public key should appear on one line.
+
+=== Use SSH Verbose Mode ===
+
+SSH provides detailed connection information with the <code>-v</code> option:
+
+<code>ssh -v username@server</code>
+
+For even more debugging information:
+
+<code>ssh -vvv username@server</code>
+
+This can help identify whether the client is offering the expected key and whether the server accepts it.
+
+=== Check SSH Server Logs ===
+
+On systems using systemd, check the SSH service logs:
+
+<code>sudo journalctl -u ssh</code>
+
+You can also follow the logs in real time:
+
+<code>sudo journalctl -u ssh -f</code>
+
+On some distributions, authentication messages may also be available through:
+
+<code>sudo tail -f /var/log/auth.log</code>
+
+== 15. Disable Password Authentication After Testing ==
+
+Once key-based authentication has been successfully tested and you have another reliable way to access the server, you may disable password authentication.
+
+Edit:
+
+<code>sudo nano /etc/ssh/sshd_config</code>
+
+Set:
+
+<code>PasswordAuthentication no</code>
+
+You may also disable interactive keyboard authentication:
+
+<code>KbdInteractiveAuthentication no</code>
+
+Before restarting SSH, test the configuration:
+
+<code>sudo sshd -t</code>
+
+Then restart SSH:
+
+<code>sudo systemctl restart ssh</code>
+
+'''Warning:''' Make sure SSH key authentication works before disabling password authentication. Keep your existing SSH session open while testing the new configuration so you have a recovery session if something goes wrong.
+
+== 16. Remove an Authorized Key ==
+
+To remove a public key, edit:
+
+<code>nano ~/.ssh/authorized_keys</code>
+
+Find the corresponding public key and remove its entire line.
+
+Alternatively, you can use a text editor or command-line tools to remove a specific key.
+
+After removing the key, that client will no longer be authorized to log in using that key.
+
+== 17. Using Multiple SSH Keys ==
+
+You can store multiple public keys in <code>authorized_keys</code>.
+
+For example:
+
+<code>ssh-ed25519 AAAAC3... workstation@home
+ssh-ed25519 AAAAC3... workstation@office
+ssh-ed25519 AAAAC3... laptop@mobile</code>
+
+Each key can represent a different computer or administrator.
+
+This allows individual keys to be revoked without changing the credentials of other users.
+
+== 18. Recommended File Permissions ==
+
+For a typical user account, use:
+
+<code>chmod 700 ~/.ssh</code>
+
+<code>chmod 600 ~/.ssh/authorized_keys</code>
+
+The private key on the client should also be protected:
+
+<code>chmod 600 ~/.ssh/id_ed25519</code>
+
+The public key can normally have less restrictive permissions:
+
+<code>chmod 644 ~/.ssh/id_ed25519.pub</code>
+
+== Quick Command Reference ==
+
+'''Generate an Ed25519 key:'''
+
+<code>ssh-keygen -t ed25519</code>
+
+'''Display the public key:'''
+
+<code>cat ~/.ssh/id_ed25519.pub</code>
+
+'''Create the SSH directory:'''
+
+<code>mkdir -p ~/.ssh</code>
+
+'''Set SSH directory permissions:'''
+
+<code>chmod 700 ~/.ssh</code>
+
+'''Create authorized_keys:'''
+
+<code>touch ~/.ssh/authorized_keys</code>
+
+'''Set authorized_keys permissions:'''
+
+<code>chmod 600 ~/.ssh/authorized_keys</code>
+
+'''Copy a public key to a server:'''
+
+<code>ssh-copy-id username@server</code>
+
+'''Connect using a specific private key:'''
+
+<code>ssh -i ~/.ssh/my_server_key username@server</code>
+
+'''Test the SSH server configuration:'''
+
+<code>sudo sshd -t</code>
+
+'''Restart SSH:'''
+
+<code>sudo systemctl restart ssh</code>
+
+'''View SSH logs:'''
+
+<code>sudo journalctl -u ssh</code>
+
+'''Debug an SSH connection:'''
+
+<code>ssh -vvv username@server</code>
+
+== Security Recommendations ==
+
+For a secure SSH configuration:
+
+Use Ed25519 keys when supported.
+Protect private keys with a strong passphrase.
+Never share private keys.
+Keep <code>~/.ssh</code> and <code>authorized_keys</code> permissions restrictive.
+Remove old or compromised public keys.
+Use separate SSH keys for different systems when appropriate.
+Test key authentication before disabling password authentication.
+Keep the SSH server and operating system updated.
+Consider firewall rules and other access controls for internet-facing SSH servers.
+Avoid allowing unnecessary users to access SSH.
+
+== Conclusion ==
+
+The <code>~/.ssh/authorized_keys</code> file is one of the primary mechanisms used by OpenSSH for public-key authentication.
+
+The basic process is:
+
+Generate an SSH key pair on the client.
+Keep the private key securely on the client.
+Copy the public key to the server.
+Store the public key in <code>~/.ssh/authorized_keys</code>.
+Set the correct file permissions and ownership.
+Verify the SSH server configuration.
+Test key-based authentication.
+Optionally disable password authentication after successful testing.
+
+With this configuration, authorized clients can securely authenticate to the server using their SSH private keys.
