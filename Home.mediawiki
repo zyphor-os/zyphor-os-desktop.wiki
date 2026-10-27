@@ -14,3 +14,7 @@ News: https://zyphor-os.github.io/news/ <br>
 
 Discord Server: https://discord.gg/WbHTnz3AS <br>
 Facebook Page: https://www.facebook.com/profile.php?id=61573426796629 <br>
+
+Zyphor OS 1 Legacy: https://sourceforge.net/projects/zyphor-os-1-legacy <br>
+Zyphor OS 2 "Ada Lovelace" LTS Reforged: https://sourceforge.net/projects/zyphor-os-2-ada-lovelace/ <br>
+Zyphor OS 3 "Bethany" LTS: https://sourceforge.net/projects/zyphor-os-3-bethany-lts/ <br>
