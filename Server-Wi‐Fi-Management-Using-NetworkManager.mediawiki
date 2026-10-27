@@ -1,0 +1,285 @@
+This guide explains how to check the status of a wireless network interface, enable Wi-Fi, scan for available wireless networks, connect to a Wi-Fi network, and verify the active connection using <code>nmcli</code>.
+
+<code>nmcli</code> is the command-line interface for NetworkManager. It allows users to manage network connections directly from the terminal without requiring a graphical network manager.
+
+== 1. Check Wi-Fi Device Status ==
+
+First, check the network devices available on the system:
+
+<code>nmcli device</code>
+
+A possible result may look like:
+
+<code>DEVICE TYPE STATE CONNECTION
+wlan0 wifi disconnected --</code>
+
+The wireless interface may have a different name depending on the hardware and operating system configuration.
+
+For example, modern Linux systems may use names such as <code>wlan0</code>, <code>wlp2s0</code>, or another wireless interface name.
+
+If the Wi-Fi device is shown as <code>disconnected</code>, the wireless adapter is detected but is not currently connected to a network.
+
+== 2. Turn Wi-Fi On ==
+
+If Wi-Fi is disabled, enable it using:
+
+<code>sudo nmcli radio wifi on</code>
+
+You can verify the Wi-Fi radio status with:
+
+<code>nmcli radio wifi</code>
+
+A successful result should show:
+
+<code>enabled</code>
+
+== 3. Scan for Available Wi-Fi Networks ==
+
+To scan for nearby wireless networks, run:
+
+<code>nmcli dev wifi list</code>
+
+This displays information about available Wi-Fi networks, including their SSID, signal strength, security type, and channel.
+
+A typical result may contain information similar to:
+
+<code>IN-USE BSSID SSID MODE CHAN RATE SIGNAL BARS SECURITY
+XX:XX:XX:XX:XX ExampleWiFi Infra 6 130 Mbit/s 80 ▂▄▆█ WPA2
+XX:XX:XX:XX:XX GuestNetwork Infra 11 130 Mbit/s 60 ▂▄▆_ WPA2</code>
+
+The actual output will depend on the wireless networks detected in your area.
+
+== 4. Connect to a Wi-Fi Network ==
+
+To connect to a wireless network, use:
+
+<code>sudo nmcli dev wifi connect "WIFI_NAME" password "PASSWORD"</code>
+
+Replace <code>WIFI_NAME</code> with the name of the wireless network and <code>PASSWORD</code> with its password.
+
+For example:
+
+<code>sudo nmcli dev wifi connect "MyHomeWiFi" password "mypassword"</code>
+
+If the connection is successful, NetworkManager will normally create and save a connection profile automatically.
+
+'''Security Note:''' Avoid sharing Wi-Fi passwords in screenshots, documentation, scripts, or public repositories.
+
+== 5. Connect to a Hidden Wi-Fi Network ==
+
+If the Wi-Fi network does not broadcast its SSID, specify the hidden network option:
+
+<code>sudo nmcli dev wifi connect "WIFI_NAME" password "PASSWORD" hidden yes</code>
+
+For example:
+
+<code>sudo nmcli dev wifi connect "HiddenNetwork" password "mypassword" hidden yes</code>
+
+== 6. Verify the Active Connection ==
+
+After connecting, verify the currently active network connections:
+
+<code>nmcli connection show --active</code>
+
+A successful connection may show something similar to:
+
+<code>NAME UUID TYPE DEVICE
+MyHomeWiFi xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx wifi wlan0</code>
+
+The <code>DEVICE</code> column shows which wireless interface is being used.
+
+== 7. Check the IP Address ==
+
+To view the IP address assigned to the wireless interface:
+
+<code>ip addr show wlan0</code>
+
+Replace <code>wlan0</code> with the actual wireless interface shown by:
+
+<code>nmcli device</code>
+
+You can also use:
+
+<code>nmcli device show wlan0</code>
+
+This provides more detailed information about the network interface, including its IP configuration, DNS servers, gateway, and connection state.
+
+== 8. Check Network Connectivity ==
+
+After connecting to Wi-Fi, test whether the system can reach the internet.
+
+For example:
+
+<code>ping -c 4 8.8.8.8</code>
+
+If the system receives replies, the network connection is working at the IP level.
+
+You can also test DNS resolution:
+
+<code>ping -c 4 google.com</code>
+
+If the IP address test works but the domain-name test fails, there may be a DNS configuration problem.
+
+== 9. Disconnect from Wi-Fi ==
+
+To disconnect the active Wi-Fi connection, first identify the connection name:
+
+<code>nmcli connection show --active</code>
+
+Then disconnect it:
+
+<code>sudo nmcli connection down "WIFI_NAME"</code>
+
+For example:
+
+<code>sudo nmcli connection down "MyHomeWiFi"</code>
+
+== 10. Turn Wi-Fi Off ==
+
+To disable the Wi-Fi radio completely:
+
+<code>sudo nmcli radio wifi off</code>
+
+Verify the status:
+
+<code>nmcli radio wifi</code>
+
+The result should show:
+
+<code>disabled</code>
+
+== 11. List Saved Network Connections ==
+
+NetworkManager stores connection profiles for networks that have been configured.
+
+To list saved connections:
+
+<code>nmcli connection show</code>
+
+This can be useful when managing previously configured Wi-Fi networks.
+
+== 12. Remove a Saved Wi-Fi Connection ==
+
+If you want to remove a saved Wi-Fi connection, first identify its connection name:
+
+<code>nmcli connection show</code>
+
+Then remove it:
+
+<code>sudo nmcli connection delete "WIFI_NAME"</code>
+
+For example:
+
+<code>sudo nmcli connection delete "OldNetwork"</code>
+
+This removes the saved NetworkManager connection profile.
+
+== 13. Troubleshooting ==
+
+=== Wi-Fi Device Is Not Listed ===
+
+If the wireless adapter does not appear when running:
+
+<code>nmcli device</code>
+
+the system may not have detected the Wi-Fi hardware or the required driver may not be installed.
+
+You can check the available network interfaces with:
+
+<code>ip link</code>
+
+For PCI-based wireless adapters, you can also check:
+
+<code>lspci | grep -i network</code>
+
+For USB wireless adapters:
+
+<code>lsusb</code>
+
+=== Wi-Fi Is Disabled ===
+
+Check the Wi-Fi radio status:
+
+<code>nmcli radio wifi</code>
+
+If it is disabled, enable it:
+
+<code>sudo nmcli radio wifi on</code>
+
+=== No Networks Are Appearing ===
+
+Run a fresh scan:
+
+<code>nmcli dev wifi rescan</code>
+
+Then list the available networks:
+
+<code>nmcli dev wifi list</code>
+
+If no networks are detected, check whether the wireless adapter is enabled and whether the appropriate driver is installed.
+
+=== Incorrect Wi-Fi Password ===
+
+If NetworkManager reports an authentication failure, verify that the Wi-Fi password is correct.
+
+You can retry the connection with:
+
+<code>sudo nmcli dev wifi connect "WIFI_NAME" password "PASSWORD"</code>
+
+=== Connection Is Active but There Is No Internet ===
+
+First verify that the interface received an IP address:
+
+<code>nmcli device show</code>
+
+Then test connectivity:
+
+<code>ping -c 4 8.8.8.8</code>
+
+If that works, test DNS:
+
+<code>ping -c 4 google.com</code>
+
+This can help determine whether the problem is related to the internet connection or DNS resolution.
+
+== Quick Command Reference ==
+
+'''Check Wi-Fi devices:'''
+
+<code>nmcli device</code>
+
+'''Turn Wi-Fi on:'''
+
+<code>sudo nmcli radio wifi on</code>
+
+'''Check Wi-Fi radio status:'''
+
+<code>nmcli radio wifi</code>
+
+'''Scan for Wi-Fi networks:'''
+
+<code>nmcli dev wifi list</code>
+
+'''Connect to Wi-Fi:'''
+
+<code>sudo nmcli dev wifi connect "WIFI_NAME" password "PASSWORD"</code>
+
+'''Verify active connections:'''
+
+<code>nmcli connection show --active</code>
+
+'''Show network information:'''
+
+<code>nmcli device show</code>
+
+'''Turn Wi-Fi off:'''
+
+<code>sudo nmcli radio wifi off</code>
+
+'''List saved connections:'''
+
+<code>nmcli connection show</code>
+
+'''Delete a saved connection:'''
+
+<code>sudo nmcli connection delete "WIFI_NAME"</code>
