@@ -1,0 +1,31 @@
+We are making a small change to how Zyphor OS ISO images are distributed.
+
+Starting with the current release, the latest XFCE AMD64 ISO will use the following consistent filename:
+
+<code>zyphor-os-desktop-v2.2.1-xfce-amd64.iso</code>
+
+When a new build is released, the existing ISO will be '''refreshed and replaced''' using the same filename.
+
+The specific build/revision, release date, version information, and other release details will continue to be maintained inside Zyphor OS and in the official release notes.
+
+== Why the change? ==
+
+This change makes Zyphor OS easier to download and maintain by providing a predictable filename and download location.
+
+'''Benefits:'''
+
+Easier and more predictable downloads
+Stable download links
+Simpler website and mirror maintenance
+Easier automation and scripts
+Build and version information remains properly tracked
+
+'''In short:'''
+
+<blockquote> '''One consistent filename. Every new build simply refreshes the ISO.''' </blockquote>
+
+This does '''not''' remove Zyphor OS versioning or build tracking. Each release will continue to have its own version, revision, and release information.
+
+Thank you for supporting '''Zyphor OS'''! 💙
+
+''Zyphor OS — Built with passion. Built for everyone.''
