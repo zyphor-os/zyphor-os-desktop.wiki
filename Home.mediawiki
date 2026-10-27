@@ -20,3 +20,5 @@ Facebook Page: https://www.facebook.com/profile.php?id=61573426796629 <br>
 Zyphor OS 1 Legacy: https://sourceforge.net/projects/zyphor-os-1-legacy <br>
 Zyphor OS 2 "Ada Lovelace" LTS Reforged: https://sourceforge.net/projects/zyphor-os-2-ada-lovelace/ <br>
 Zyphor OS 3 "Bethany" LTS: https://sourceforge.net/projects/zyphor-os-3-bethany-lts/ <br>
+
+<img width="782" height="330" alt="Screenshot 2026-10-27 094835" src="https://github.com/user-attachments/assets/27840e13-f3e0-4bb7-8c7b-5521069a9f2d" />
