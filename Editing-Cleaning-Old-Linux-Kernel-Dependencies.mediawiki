@@ -1,0 +1,153 @@
+"<i>On older Zyphor OS installations, old Linux kernel versions may still be included after a kernel upgrade. This can take up additional disk space and may cause unnecessary kernel files to be included in the filesystem.</i>"
+
+When preparing a Zyphor OS filesystem or ISO, old Linux kernel packages may remain after upgrading to a newer kernel. Removing unused kernels can reduce filesystem size and prevent unnecessary kernel versions from being included in the final ISO.
+
+This guide shows how to safely remove old Linux kernel packages while keeping the current kernel.
+
+== 1. Check Installed Kernel Packages ==
+
+First, check which Linux kernel packages are installed:
+
+<code>dpkg -l | grep -E 'linux-(image|headers|modules)'</code>
+
+Look for entries such as:
+
+<code>linux-image-7.0.12+kali-amd64</code>
+
+<code>linux-image-7.1.5+kali-amd64</code>
+
+<code>linux-modules-7.0.12+kali-amd64</code>
+
+<code>linux-modules-7.1.5+kali-amd64</code>
+
+In this example, <code>7.0.12</code> is the old kernel and <code>7.1.5</code> is the current kernel.
+
+'''Do not remove the kernel version you intend to keep.'''
+
+== 2. Purge the Old Kernel Packages ==
+
+Once you have identified the old kernel version, purge its packages.
+
+For example, to remove Linux kernel <code>7.0.12</code>:
+
+<code>apt purge linux-image-7.0.12+kali-amd64 linux-modules-7.0.12+kali-amd64 linux-headers-7.0.12+kali-amd64 linux-headers-7.0.12+kali-common</code>
+
+APT will display the packages that will be removed before asking for confirmation.
+
+Review the list carefully and make sure your current kernel, such as <code>7.1.5</code>, is '''not''' being removed.
+
+== 3. Check for Leftover Kernel Modules ==
+
+After removing the old kernel packages, check <code>/lib/modules</code>:
+
+<code>ls -lah /lib/modules</code>
+
+A clean system containing only kernel <code>7.1.5</code> should look similar to:
+
+<code>7.1.5+kali-amd64</code>
+
+If an old kernel directory remains after its package has been completely purged, verify that it is no longer package-managed before manually removing it.
+
+For example:
+
+<code>rm -rf /lib/modules/7.0.12+kali-amd64</code>
+
+'''Only remove the directory if you have confirmed that the corresponding kernel package has already been removed.'''
+
+== 4. Check the <code>/boot</code> Directory ==
+
+Check the kernel files stored in <code>/boot</code>:
+
+<code>ls -lh /boot</code>
+
+After cleanup, only the files belonging to the kernel you are keeping should remain.
+
+For example:
+
+<code>config-7.1.5+kali-amd64</code>
+
+<code>initrd.img-7.1.5+kali-amd64</code>
+
+<code>System.map-7.1.5+kali-amd64</code>
+
+<code>vmlinuz-7.1.5+kali-amd64</code>
+
+Old files belonging to <code>7.0.12</code> should normally be removed automatically by the kernel package's removal scripts.
+
+'''Do not manually delete the current kernel's files.'''
+
+== 5. Remove Unused Kernel Dependencies ==
+
+After purging the old kernel, APT may report that additional packages are no longer required.
+
+For example:
+
+<code>linux-kbuild-7.0.12+kali</code>
+
+You can review and remove unused dependencies with:
+
+<code>apt autoremove --purge</code>
+
+'''Always review the removal list before confirming.''' Make sure APT is not proposing to remove packages required by the current kernel.
+
+== 6. Check the Kernel Packages Again ==
+
+Run the kernel package check again:
+
+<code>dpkg -l | grep -E 'linux-(image|headers|modules)'</code>
+
+Ideally, only the current kernel should remain.
+
+For example:
+
+<code>linux-headers-7.1.5+kali-amd64</code>
+
+<code>linux-headers-7.1.5+kali-common</code>
+
+<code>linux-headers-amd64</code>
+
+<code>linux-image-7.1.5+kali-amd64</code>
+
+<code>linux-image-amd64</code>
+
+<code>linux-modules-7.1.5+kali-amd64</code>
+
+== 7. Final Verification ==
+
+Check the installed kernel modules:
+
+<code>ls -lah /lib/modules</code>
+
+Then check the kernel files:
+
+<code>ls -lh /boot</code>
+
+The expected result is that only the kernel version intended for the Zyphor OS release is present.
+
+== Important Notes ==
+
+Always identify the current kernel before removing an old kernel.
+Do not remove the kernel required by the system or ISO.
+Prefer <code>apt purge</code> over manually deleting package-managed kernel files.
+Use <code>apt autoremove --purge</code> only after reviewing the packages APT wants to remove.
+Old kernel files may sometimes remain in <code>/boot</code> after package removal. Verify that their packages are already purged before manually cleaning leftovers.
+You normally do '''not''' need to run <code>update-initramfs</code> merely because an old kernel was removed. The kernel package removal process removes the old kernel's initramfs.
+For a Zyphor OS ISO build, verify <code>/boot</code> and <code>/lib/modules</code> before creating the final <code>filesystem.squashfs</code>.
+
+== Example Cleanup ==
+
+For a system upgraded from Linux <code>7.0.12</code> to <code>7.1.5</code>:
+
+<code>dpkg -l | grep -E 'linux-(image|headers|modules)'</code>
+
+<code>apt purge linux-image-7.0.12+kali-amd64 linux-modules-7.0.12+kali-amd64 linux-headers-7.0.12+kali-amd64 linux-headers-7.0.12+kali-common</code>
+
+<code>apt autoremove --purge</code>
+
+<code>dpkg -l | grep -E 'linux-(image|headers|modules)'</code>
+
+<code>ls -lah /lib/modules</code>
+
+<code>ls -lh /boot</code>
+
+After cleanup, the Zyphor OS filesystem should contain only the kernel intended for the release.
