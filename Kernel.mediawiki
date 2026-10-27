@@ -1,0 +1,109 @@
+== What is a Kernel? ==
+
+The '''kernel''' is the most important part of an operating system. You can think of it as the '''bridge between your software and your computer's hardware'''.
+
+Imagine your computer is a restaurant. The hardware is the kitchen, the software is the customers, and the kernel is the '''waiter'''.
+
+The customers cannot simply walk into the kitchen and use the cooking equipment. Instead, they tell the waiter what they need. The waiter communicates with the kitchen and brings the result back.
+
+The kernel works in a similar way. Programs ask the kernel for things they need, and the kernel communicates with the hardware.
+
+=== What does the kernel do? ===
+
+The kernel manages many important parts of your computer, including:
+
+* '''CPU''' — Decides which programs get time to run.
+* '''RAM''' — Manages memory used by programs.
+* '''Storage''' — Helps programs read and write files.
+* '''Devices''' — Communicates with hardware such as keyboards, mice, displays, and network cards.
+* '''Processes''' — Manages programs that are currently running.
+* '''Security''' — Helps control what programs and users are allowed to access.
+
+=== Why do we need a kernel? ===
+
+Without a kernel, normal programs would have to communicate directly with computer hardware.
+
+That would be extremely difficult and unsafe.
+
+For example, imagine opening a music player and having to tell it exactly how to communicate with your RAM, CPU, sound card, and storage device.
+
+Instead, the music player can simply ask the operating system for what it needs.
+
+The kernel handles the complicated hardware communication behind the scenes.
+
+=== The Linux Kernel ===
+
+'''Linux''' is technically the name of the kernel.
+
+Operating systems such as '''Zyphor OS''' use the Linux kernel as the core component of the operating system.
+
+A simplified view looks like this:
+
+=== How the Kernel Fits In ===
+
+A simple way to understand the relationship is:
+
+'''Applications'''  
+Programs such as web browsers, terminals, games, and text editors.
+
+↓  
+
+'''System Services'''  
+Background programs such as systemd, networking, and other services.
+
+↓  
+
+'''Linux Kernel'''  
+Manages the CPU, memory, storage, and hardware.
+
+↓  
+
+'''Hardware'''  
+The physical parts of the computer, such as the CPU, RAM, SSD, keyboard, and network devices.
+
+In simple words:
+
+<blockquote>
+'''Applications use services. Services use the kernel. The kernel manages the hardware.'''
+</blockquote>
+
+
+The applications normally do not communicate directly with the hardware. They communicate through the operating system and kernel.
+
+=== Kernel and systemd ===
+
+The '''kernel''' and '''systemd''' have different jobs.
+
+The kernel is responsible for communicating with hardware and managing the fundamental resources of the computer.
+
+systemd runs in userspace and manages many system services after the kernel has started the basic operating system environment.
+
+A simple way to remember:
+
+<blockquote>
+'''Kernel:''' "I manage the computer's hardware and resources."
+</blockquote>
+
+<blockquote>
+'''systemd:''' "I manage many of the services and programs that run on the system."
+</blockquote>
+
+=== A simple way to remember ===
+
+Think of your computer as a city.
+
+The '''hardware''' is the roads, buildings, electricity, and machines.
+
+The '''kernel''' is the city's infrastructure manager that controls access to these resources.
+
+'''systemd''' is more like the city operations manager that starts and manages important services.
+
+'''Applications''' are the people and businesses using the city.
+
+Together, they allow the computer to work as one system.
+
+=== In simple words ===
+
+<blockquote>
+'''The kernel is the core of the operating system. It allows software to communicate with and use the computer's hardware while managing resources such as the CPU, memory, storage, and devices.'''
+</blockquote>
