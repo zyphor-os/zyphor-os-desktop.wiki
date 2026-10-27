@@ -1,0 +1,113 @@
+== Kernel Space vs User Space ==
+
+Linux separates the computer's memory and operations into two important areas: '''Kernel Space''' and '''User Space'''.
+
+Think of your computer like a building with two areas. '''User Space''' is where normal programs work, while '''Kernel Space''' is a protected area where the kernel performs important system operations.
+
+=== User Space ===
+
+'''User Space''' is where normal applications and most programs run.
+
+For example:
+
+* Web browsers
+* Terminals
+* Text editors
+* Games
+* Desktop applications
+* System utilities
+
+Programs in User Space normally cannot directly access important hardware or kernel memory.
+
+This separation helps protect the system. If an ordinary application crashes, it usually does not crash the entire operating system.
+
+=== Kernel Space ===
+
+'''Kernel Space''' is where the Linux kernel runs.
+
+The kernel needs special privileges because it manages important resources such as:
+
+* CPU
+* RAM
+* Storage
+* Network devices
+* USB devices
+* Hardware drivers
+* Processes
+
+Kernel Space is protected from normal applications. This prevents applications from directly changing critical parts of the operating system.
+
+=== How They Work Together ===
+
+When an application needs something that only the kernel can do, it asks the kernel.
+
+For example, when a program wants to read a file, it does not normally communicate directly with the SSD.
+
+The process is roughly:
+
+'''Application'''
+
+↓
+
+'''User Space'''
+
+↓
+
+'''System Call'''
+
+↓
+
+'''Kernel Space'''
+
+↓
+
+'''Linux Kernel'''
+
+↓
+
+'''Hardware'''
+
+The kernel performs the requested operation and then returns the result to the application.
+
+=== What is a System Call? ===
+
+A '''system call''' is a way for a program in User Space to ask the kernel to perform an operation.
+
+For example, a program might ask the kernel to:
+
+* Open a file.
+* Read data.
+* Write data.
+* Create a process.
+* Allocate memory.
+* Communicate over a network.
+
+You can think of a system call like asking a security guard for permission to enter a restricted area.
+
+The application says:
+
+<code>"Kernel, I need to read this file."</code>
+
+The kernel checks the request, performs the operation, and gives the result back to the application.
+
+=== Why Separate Them? ===
+
+The separation between User Space and Kernel Space improves '''security and stability'''.
+
+If every program could directly modify kernel memory or hardware, a simple programming mistake could crash the entire computer or damage important data.
+
+Instead, applications are restricted to User Space and must use controlled interfaces such as system calls to request privileged operations.
+
+=== A Simple Way to Remember ===
+
+Think of a school:
+
+'''User Space''' is like the classroom. Students can work on their assignments, but they cannot access everything in the school.
+
+'''Kernel Space''' is like the administration office. It has access to important resources and controls what can happen in the school.
+
+A student can ask the administration for something, but cannot simply walk in and change the school's important records.
+
+<blockquote>
+'''In simple words:''' User Space is where normal programs run. Kernel Space is where the Linux kernel runs with special privileges. System calls allow User Space programs to safely request services from the kernel.
+</blockquote>
