@@ -1,0 +1,144 @@
+= What is a Bootloader? =
+
+A '''bootloader''' is a small program that helps your computer start an operating system.
+
+Think of a bootloader like a '''school teacher opening the classroom in the morning'''.
+
+Before students can enter the classroom, the teacher needs to:
+
+* Open the door.
+* Prepare the classroom.
+* Make sure everything is ready.
+* Let the students come inside.
+
+A bootloader does something similar. When you turn on your computer, it helps find and load the operating system so that the computer can begin running it.
+
+== What Happens When You Turn On Your Computer? ==
+
+When you press the power button, the computer goes through several stages.
+
+A simplified process looks like this:
+
+'''Computer Hardware'''
+
+↓
+
+'''Firmware (BIOS or UEFI)'''
+
+↓
+
+'''Bootloader'''
+
+↓
+
+'''Linux Kernel'''
+
+↓
+
+'''Init System'''
+
+↓
+
+'''System Services'''
+
+↓
+
+'''Applications'''
+
+The bootloader sits between the computer's firmware and the operating system's kernel.
+
+== What Does a Bootloader Do? ==
+
+A bootloader is responsible for several important tasks.
+
+It can:
+
+* Find the operating system.
+* Load the Linux kernel into memory.
+* Load the initramfs.
+* Provide boot options.
+* Allow users to choose between operating systems.
+* Pass configuration options to the kernel.
+* Start the operating system.
+
+The bootloader does not normally run the entire operating system. Its main job is to '''prepare and start it'''.
+
+== GRUB ==
+
+One of the most common bootloaders used by Linux systems is '''GRUB'''.
+
+GRUB stands for '''GNU GRand Unified Bootloader'''.
+
+Zyphor OS can use GRUB to load the Linux kernel and initramfs during system startup.
+
+For example, a simple GRUB configuration can look like:
+
+<pre>
+set timeout=0
+set default=0
+
+menuentry "Zyphor OS" {
+    linux /boot/vmlinuz
+    initrd /boot/initramfs
+}
+</pre>
+
+The <code>linux</code> line tells GRUB which Linux kernel to load.
+
+The <code>initrd</code> line tells GRUB which initramfs to load.
+
+== BIOS and UEFI ==
+
+Computers can use different types of firmware to start the boot process.
+
+The two common types are:
+
+* '''BIOS''' — The older firmware system used by many traditional PCs.
+* '''UEFI''' — The modern replacement for BIOS used by most current computers.
+
+A bootloader provides the connection between this firmware and the operating system.
+
+== Bootloader vs Kernel ==
+
+The bootloader and kernel have different responsibilities.
+
+'''Bootloader'''
+
+The bootloader loads the kernel and starts the operating system.
+
+'''Kernel'''
+
+The kernel manages the computer's hardware, memory, CPU, processes, and other core resources.
+
+A simple way to remember:
+
+<blockquote>
+'''Bootloader:''' "I will start the operating system."
+
+'''Kernel:''' "I will manage the computer once the operating system starts."
+
+</blockquote>
+
+== Why Is a Bootloader Important? ==
+
+Without a working bootloader, the computer may not know how to start the operating system.
+
+For example, if the bootloader is missing or incorrectly configured, you might see an error message instead of your normal Linux system.
+
+The bootloader is therefore an important part of the startup process.
+
+== A Simple Example ==
+
+Imagine you have a book.
+
+The '''bootloader''' is like the person who opens the book and tells you where to start.
+
+The '''kernel''' is the main content that begins working after the book has been opened.
+
+The bootloader does not stay in charge forever. Once it has successfully started the kernel, the kernel takes control of the system.
+
+== In Simple Words ==
+
+<blockquote>
+'''A bootloader is the program that starts the operating system. It loads the Linux kernel and other required files into memory and then gives control to the kernel.'''
+</blockquote>
