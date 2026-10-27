@@ -1,0 +1,30 @@
+When you install '''Zyphor OS''', the system on your disk is a snapshot of whatever packages were current at the time the ISO was built. Between that build date and the day you actually install the OS, upstream Debian/Kali repositories and the Zyphor package registry continue to receive updates — security patches, bug fixes, and new package versions. Running these two commands immediately after first boot brings your installation fully up to date and removes leftover installer clutter.
+
+=== <code>sudo zyphor system upgrade</code> ===
+
+This command synchronizes your system with the latest available packages across every source Zyphor manages, not just plain <code>apt</code>.
+
+* '''Closes the ISO-to-install gap''' — the live ISO is built once and may sit around (downloaded, mirrored, distributed) for weeks or months before you install it. An upgrade immediately after install pulls in everything released since the ISO was frozen.
+* '''Applies security patches''' — unpatched CVEs in outdated packages are the single biggest risk on a freshly installed system. This closes that window right away.
+* '''Covers all package types Zyphor manages''', including <code>apt</code>/<code>deb</code>, <code>snap</code>, <code>Flatpak</code>, and internal Zyphor-registry packages (pulled from the Zyphor registry JSON) — a plain <code>apt upgrade</code> would miss the non-apt sources entirely.
+* '''Keeps first-boot branding and tooling current''' — things like the Zyphor CLI itself, the Command Center, and desktop theming packages ship fixes independently of the base OS and are picked up by the same pass.
+
+=== <code>sudo zyphor system clean</code> ===
+
+This command clears out build- and install-time cruft that has no reason to persist on a running system.
+
+* '''Frees disk space''' — cached <code>.deb</code> archives, downloaded package indexes, and temporary files from the live/install environment accumulate quickly and serve no purpose once installation is complete.
+* '''Removes leftover live-mode artifacts''' — installer-only files and first-boot staging data that are only relevant during the live/installation phase are cleared once the system has settled into a normal boot.
+* '''Reduces attack surface''' — stale cached packages and temp files are unnecessary residue; removing them keeps the filesystem lean and easier to audit.
+* '''Keeps the package manager healthy''' — clearing stale cache and index data avoids conflicts or bloat the next time you install or upgrade packages.
+
+=== Recommended First-Boot Sequence ===
+
+# Boot into your new Zyphor OS installation and let first-boot setup complete.
+# Open a terminal and run:
+#: <code>sudo zyphor system upgrade</code>
+# Once the upgrade finishes, run:
+#: <code>sudo zyphor system clean</code>
+# Reboot if the upgrade touched the kernel, display drivers, or desktop session components.
+
+'''Tip:''' Running <code>upgrade</code> before <code>clean</code> matters — cleaning first can remove cached packages that the upgrade step would otherwise have reused, resulting in unnecessary re-downloads.
