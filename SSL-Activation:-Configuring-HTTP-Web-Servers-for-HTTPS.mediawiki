@@ -1,0 +1,394 @@
+This guide explains how to enable HTTPS on an Apache web server using SSL/TLS. It covers enabling the required Apache modules, generating a self-signed SSL certificate, configuring Apache ports, creating a Virtual Host, enabling HTTPS, and testing the configuration.
+
+'''Note:''' A self-signed certificate is mainly intended for testing, development, internal systems, and private servers. For a publicly accessible production website, use a certificate issued by a trusted Certificate Authority (CA), such as Let's Encrypt.
+
+== 1. Enable the Apache Rewrite Module ==
+
+The Apache Rewrite module allows Apache to modify and redirect URLs. It is commonly used to redirect visitors from HTTP to HTTPS.
+
+Run:
+
+<code>sudo a2enmod rewrite</code>
+
+After enabling the module, Apache can process rewrite rules in Virtual Host configurations and <code>.htaccess</code> files.
+
+== 2. Enable the Apache SSL Module ==
+
+Apache requires the SSL module to provide HTTPS support.
+
+Enable it with:
+
+<code>sudo a2enmod ssl</code>
+
+It is also recommended to enable the Apache Headers module, which can be used for additional HTTP and HTTPS security configuration:
+
+<code>sudo a2enmod headers</code>
+
+== 3. Generate a Self-Signed SSL Certificate ==
+
+For testing or development purposes, you can generate your own SSL certificate using OpenSSL.
+
+Run:
+
+<code>sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/ssl/private/apache-selfsigned.key -out /etc/ssl/certs/apache-selfsigned.crt</code>
+
+This command generates a private key and an SSL certificate.
+
+The private key is stored at:
+
+<code>/etc/ssl/private/apache-selfsigned.key</code>
+
+The SSL certificate is stored at:
+
+<code>/etc/ssl/certs/apache-selfsigned.crt</code>
+
+The <code>-days 365</code> option makes the certificate valid for one year.
+
+During the certificate creation process, OpenSSL will ask for information such as the country, organization, and Common Name.
+
+For local testing, the Common Name can be the server hostname or domain name.
+
+'''Important:''' Web browsers will normally display a security warning when accessing a website using a self-signed certificate. This happens because the certificate has not been issued by a trusted Certificate Authority.
+
+== 4. Configure Apache Ports ==
+
+HTTP normally uses port '''80''', while HTTPS uses port '''443'''.
+
+Open the Apache ports configuration:
+
+<code>sudo nano /etc/apache2/ports.conf</code>
+
+Make sure Apache is configured to listen on both ports:
+
+<code>Listen 80</code>
+
+<code><IfModule ssl_module>
+Listen 443
+</IfModule></code>
+
+Save the file and exit the editor.
+
+== 5. Create the Website Directory ==
+
+Before creating the Virtual Host, make sure your website has a directory.
+
+For example:
+
+<code>sudo mkdir -p /var/www/example</code>
+
+You can then place your website files inside this directory.
+
+== 6. Create an Apache Virtual Host ==
+
+Apache Virtual Hosts allow you to configure individual websites and domains.
+
+Create a new Virtual Host configuration:
+
+<code>sudo nano /etc/apache2/sites-available/siteName.conf</code>
+
+Replace <code>siteName</code> with the name of your website.
+
+For example:
+
+<code>sudo nano /etc/apache2/sites-available/example.conf</code>
+
+Add the following HTTPS configuration: https://github.com/zyphor-os/zyphor-os-server/blob/main/zyphor-server-config/variant-xfce/includes.chroot/etc/skel/VHOST_SAMPLE_FILE
+
+Change the following values to match your website:
+
+<code>example.com</code> — Your domain name.
+
+<code>/var/www/example</code> — Your website's document root.
+
+<code>SSLCertificateFile</code> — The location of your SSL certificate.
+
+<code>SSLCertificateKeyFile</code> — The location of your SSL private key.
+
+== 7. Enable the Virtual Host ==
+
+Enable the newly created Virtual Host:
+
+<code>sudo a2ensite example.conf</code>
+
+If your configuration file has a different name, replace <code>example.conf</code> with your actual filename.
+
+For example:
+
+<code>sudo a2ensite siteName.conf</code>
+
+== 8. Configure HTTP to HTTPS Redirection ==
+
+Once HTTPS is working, it is recommended to redirect HTTP traffic to HTTPS.
+
+Create another Virtual Host for port 80:
+
+<code><VirtualHost *:80>
+ServerName example.com
+ServerAlias www.example.com
+
+Redirect permanent / https://example.com/
+
+</VirtualHost></code>
+
+This redirects visitors from:
+
+<code>http://example.com</code>
+
+to:
+
+<code>https://example.com</code>
+
+This ensures that visitors use the encrypted HTTPS connection.
+
+You can place this configuration in the same Virtual Host file or create a separate HTTP configuration.
+
+== 9. Enable the HTTP Virtual Host ==
+
+If you created a separate configuration file for HTTP, enable it with:
+
+<code>sudo a2ensite example-http.conf</code>
+
+If the HTTP and HTTPS configurations are in the same file, you do not need to enable another configuration.
+
+== 10. Test the Apache Configuration ==
+
+Before restarting Apache, always check the configuration for syntax errors.
+
+Run:
+
+<code>sudo apache2ctl configtest</code>
+
+If the configuration is correct, Apache should return:
+
+<code>Syntax OK</code>
+
+'''Important:''' If Apache reports an error, fix the configuration before restarting the service.
+
+== 11. Restart Apache ==
+
+After confirming that the configuration is valid, restart Apache:
+
+<code>sudo systemctl restart apache2</code>
+
+Check the Apache service status:
+
+<code>sudo systemctl status apache2</code>
+
+If the service is running correctly, Apache should show an '''active (running)''' status.
+
+== 12. Configure the Firewall ==
+
+If your server uses UFW, HTTPS traffic must be allowed through port 443.
+
+Allow HTTPS:
+
+<code>sudo ufw allow 443/tcp</code>
+
+If you are using HTTP-to-HTTPS redirection, also allow HTTP:
+
+<code>sudo ufw allow 80/tcp</code>
+
+Check the firewall status:
+
+<code>sudo ufw status</code>
+
+== 13. Verify Apache Is Listening on Port 443 ==
+
+You can check whether Apache is listening for HTTPS connections:
+
+<code>sudo ss -tulpn | grep :443</code>
+
+If Apache is configured correctly, port <code>443</code> should appear as a listening port.
+
+You can also check port 80:
+
+<code>sudo ss -tulpn | grep :80</code>
+
+== 14. Test the HTTPS Website ==
+
+Open your website in a browser:
+
+<code>https://example.com</code>
+
+If you are using a self-signed certificate, your browser will probably display a certificate warning.
+
+This is expected for a self-signed certificate.
+
+For command-line testing, you can use:
+
+<code>curl -k https://example.com</code>
+
+The <code>-k</code> option allows <code>curl</code> to connect even when the certificate is not trusted.
+
+== 15. Verify HTTP-to-HTTPS Redirection ==
+
+If you configured HTTP-to-HTTPS redirection, test the HTTP address:
+
+<code>http://example.com</code>
+
+The browser should automatically redirect to:
+
+<code>https://example.com</code>
+
+You can also test the redirect using:
+
+<code>curl -I http://example.com</code>
+
+A successful redirect should return an HTTP redirect response and provide an HTTPS location.
+
+== 16. Check Apache Logs ==
+
+If the website does not work correctly, Apache logs can help identify configuration or application problems.
+
+View the Apache error log:
+
+<code>sudo tail -f /var/log/apache2/error.log</code>
+
+You can also view access logs:
+
+<code>sudo tail -f /var/log/apache2/access.log</code>
+
+For a Virtual Host with custom log files, use the paths configured in the Virtual Host.
+
+For example:
+
+<code>sudo tail -f /var/log/apache2/example-error.log</code>
+
+== 17. Complete Command Summary ==
+
+Enable the required Apache modules:
+
+<code>sudo a2enmod rewrite</code>
+
+<code>sudo a2enmod ssl</code>
+
+<code>sudo a2enmod headers</code>
+
+Generate the self-signed certificate:
+
+<code>sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/ssl/private/apache-selfsigned.key -out /etc/ssl/certs/apache-selfsigned.crt</code>
+
+Configure Apache ports:
+
+<code>sudo nano /etc/apache2/ports.conf</code>
+
+Create the Virtual Host:
+
+<code>sudo nano /etc/apache2/sites-available/siteName.conf</code>
+
+Enable the Virtual Host:
+
+<code>sudo a2ensite siteName.conf</code>
+
+Test the Apache configuration:
+
+<code>sudo apache2ctl configtest</code>
+
+Restart Apache:
+
+<code>sudo systemctl restart apache2</code>
+
+Check Apache status:
+
+<code>sudo systemctl status apache2</code>
+
+Verify HTTPS:
+
+<code>sudo ss -tulpn | grep :443</code>
+
+== Production Recommendations ==
+
+A self-signed certificate should generally '''not''' be used for a public production website.
+
+For production environments, use a certificate issued by a trusted Certificate Authority.
+
+A common solution is '''Let's Encrypt''', which provides trusted SSL/TLS certificates.
+
+A production HTTPS configuration should also include:
+
+A trusted SSL/TLS certificate.
+Automatic certificate renewal.
+HTTP-to-HTTPS redirection.
+Secure TLS configuration.
+Proper firewall configuration.
+Regular operating system and Apache updates.
+Secure permissions for private keys.
+Monitoring of certificate expiration.
+
+== Troubleshooting ==
+
+=== Apache Fails to Restart ===
+
+Run:
+
+<code>sudo apache2ctl configtest</code>
+
+Fix any configuration errors before restarting Apache.
+
+=== Certificate Is Not Trusted ===
+
+If the browser reports that the certificate is not trusted, verify whether you are using a self-signed certificate.
+
+Self-signed certificates are not automatically trusted by browsers.
+
+For public websites, replace the self-signed certificate with a certificate issued by a trusted Certificate Authority.
+
+=== HTTPS Connection Is Refused ===
+
+Check whether Apache is listening on port 443:
+
+<code>sudo ss -tulpn | grep :443</code>
+
+Also check whether your firewall allows HTTPS:
+
+<code>sudo ufw status</code>
+
+=== Apache Cannot Find the Certificate ===
+
+Verify that the certificate exists:
+
+<code>sudo ls -l /etc/ssl/certs/apache-selfsigned.crt</code>
+
+Verify that the private key exists:
+
+<code>sudo ls -l /etc/ssl/private/apache-selfsigned.key</code>
+
+Make sure the paths in the Virtual Host configuration match the actual certificate and key locations.
+
+=== Port 443 Is Already in Use ===
+
+Check which service is using port 443:
+
+<code>sudo ss -tulpn | grep :443</code>
+
+If another service is already using the port, determine whether it should be stopped, reconfigured, or used instead of Apache.
+
+=== Website Shows the Wrong Virtual Host ===
+
+Check the enabled Apache sites:
+
+<code>ls -l /etc/apache2/sites-enabled/</code>
+
+You can also inspect Apache's Virtual Host configuration:
+
+<code>sudo apache2ctl -S</code>
+
+This can help identify which Virtual Host Apache is using for a particular domain.
+
+== Conclusion ==
+
+After completing these steps, Apache should be configured to serve your website through HTTPS.
+
+The general process is:
+
+Enable Apache SSL support.
+Generate or obtain an SSL/TLS certificate.
+Configure Apache to listen on port 443.
+Create an HTTPS Virtual Host.
+Enable the Virtual Host.
+Optionally redirect HTTP traffic to HTTPS.
+Test the Apache configuration.
+Restart Apache.
+Verify the HTTPS connection.
+
+For development and internal environments, a self-signed certificate may be sufficient. For public production websites, always use a certificate from a trusted Certificate Authority.
