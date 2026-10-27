@@ -1,0 +1,236 @@
+This guide demonstrates how to create a very minimal Linux-based operating system using the Linux kernel, a custom initramfs, and the GRUB bootloader.
+
+== Install Required Build Packages ==
+
+First, install the required packages needed for building the Linux kernel and generating the bootable ISO image.
+
+<pre>
+sudo apt install build-essential bc bison flex libssl-dev libelf-dev dwarves pkg-config libncurses-dev busybox-static libdw-dev grub-pc-bin xorriso cpio gzip
+</pre>
+
+== Minimal (''tinyconfig'') Version ==
+
+=== Step 1: Clone this Repository ===
+
+<pre>
+git clone https://github.com/zyphor-os/zyphor-os-minimal
+</pre>
+
+== Kernel Space ==
+
+=== Step 2: Clone the Linux Kernel Source Code ===
+
+Navigate to the <code>kernel</code> directory inside the <code>zyphor-os-minimal</code> project folder and clone the Linux kernel source code.
+
+<pre>
+cd zyphor-os-minimal/kernel
+
+git clone --depth=1 https://github.com/torvalds/linux
+</pre>
+
+=== Step 3: Create a Tiny Kernel Configuration ===
+
+Navigate into the Linux source directory and generate a minimal kernel configuration.
+
+<pre>
+cd linux
+
+make tinyconfig
+
+make menuconfig
+</pre>
+
+The <code>tinyconfig</code> target generates a very small kernel configuration suitable for minimal systems.
+
+The <code>menuconfig</code> interface allows you to customize and enable additional kernel features required for booting the system.
+
+=== Step 4: Configure the Kernel ===
+
+Inside <code>menuconfig</code>, enable the following options:
+
+<pre>
+Kernel Configuration (Minimal for Initramfs)
+
+General Setup:
+  [*] 64-bit kernel
+  [*] Initial RAM filesystem and RAM disk (initramfs/initrd) support
+  [*] Support initial ramdisk compressed using gzip
+  [*] Configure standard kernel features
+      [*] Enable support for printk
+
+Device Drivers:
+  Character devices:
+      [*] Enable TTY
+
+Executable File Formats:
+  [*] Kernel support for ELF binaries
+  [*] Kernel support for scripts starting with #!
+</pre>
+
+These options enable:
+
+* Initramfs support
+* Terminal (TTY) support
+* ELF executable loading
+* Shell script execution
+* Kernel logging support
+
+=== Step 5: Build the Linux Kernel ===
+
+Compile the Linux kernel:
+
+<pre>
+make -j4
+</pre>
+
+The <code>-j4</code> option allows the build process to use four CPU threads simultaneously, which can make compilation faster.
+
+After the build completes successfully, you should see a message similar to:
+
+<pre>
+Kernel: arch/x86/boot/bzImage is ready
+</pre>
+
+The generated kernel image will be located at:
+
+<code>arch/x86/boot/bzImage</code>
+
+== User Space ==
+
+=== Step 6: Create the Initramfs ===
+
+Now let's create a simple <code>initramfs</code> file. This will serve as the temporary root filesystem loaded by the Linux kernel during the early boot process.
+
+<pre>
+cd ../../
+
+cd rootfs_minimal
+
+find . | cpio -o -H newc | gzip > ../initramfs
+</pre>
+
+=== Explanation ===
+
+The '''initramfs''' (Initial RAM Filesystem) is a temporary root filesystem loaded directly into memory by the Linux kernel during the boot process.
+
+Before the actual operating system filesystem is mounted, the kernel first executes the files and scripts inside the initramfs to initialize the system environment.
+
+In this step, the contents of the <code>rootfs_minimal</code> directory are packaged into a compressed initramfs archive that the kernel can load during boot.
+
+=== Command Breakdown ===
+
+==== <code>cd ../../</code> ====
+
+Moves two directories backward to return to the main <code>zyphor-os-minimal</code> project folder.
+
+==== <code>cd rootfs_minimal</code> ====
+
+Enters the minimal root filesystem directory containing the essential Linux filesystem structure and initialization files.
+
+==== <code>find .</code> ====
+
+Recursively lists all files and directories inside the current root filesystem.
+
+==== <code>cpio -o -H newc</code> ====
+
+Creates a CPIO archive from the listed files.
+
+* <code>-o</code> means "output archive".
+* <code>-H newc</code> uses the <code>newc</code> archive format commonly used for Linux initramfs images.
+
+==== <code>gzip > ../initramfs</code> ====
+
+Compresses the generated archive using gzip and saves the final compressed initramfs image as <code>initramfs</code> in the parent directory.
+
+After this step, the generated <code>initramfs</code> file will be used together with the Linux kernel (<code>bzImage</code>) by the bootloader to start the operating system.
+
+You should now have these two important files inside the <code>zyphor-os-minimal</code> folder:
+
+# <code>kernel/linux/arch/x86/boot/bzImage</code> — The compiled Linux kernel image.
+
+# <code>initramfs</code> — The compressed initial RAM filesystem.
+
+== Bootloader ==
+
+Now let's configure the <code>bootloader</code> directory inside the <code>zyphor-os-minimal</code> project.
+
+=== Step 7: Copy the Kernel Into the Bootloader Directory ===
+
+<pre>
+cp kernel/linux/arch/x86/boot/bzImage bootloader/boot/vmlinuz
+</pre>
+
+This command copies the Linux kernel into the <code>bootloader/boot</code> directory and renames it to <code>vmlinuz</code>.
+
+=== Step 8: Copy the Initramfs Into the Bootloader Directory ===
+
+<pre>
+cp initramfs bootloader/boot
+</pre>
+
+This command copies the generated <code>initramfs</code> image into the <code>bootloader/boot</code> directory.
+
+=== Step 9: Configure GRUB ===
+
+Configure the <code>bootloader/boot/grub/grub.cfg</code> file.
+
+This file contains the GRUB bootloader configuration that tells GRUB how to boot the Linux kernel and load the initramfs during system startup.
+
+<pre>
+set timeout=0
+set default=0
+
+menuentry "MyOS" {
+    linux /boot/vmlinuz
+    initrd /boot/initramfs
+}
+</pre>
+
+You can replace <code>MyOS</code> with your preferred operating system name.
+
+The <code>linux</code> line tells GRUB which Linux kernel to boot, while the <code>initrd</code> line specifies the initramfs image that will be loaded into memory during the early boot process.
+
+=== Step 10: Build the Bootable ISO Image ===
+
+<pre>
+grub-mkrescue -o myos.iso bootloader
+</pre>
+
+This command generates a bootable ISO image named <code>myos.iso</code> using the contents of the <code>bootloader</code> directory.
+
+GRUB creates the required boot structures for creating a bootable ISO image.
+
+== Final Result ==
+
+After completing all the steps, you should now have:
+
+<code>myos.iso</code>
+
+This ISO image can be:
+
+* Tested using QEMU or VirtualBox
+* Written to a USB drive
+* Booted on real hardware
+* Used as a foundation for building your own Linux distribution
+
+== Understanding the Result ==
+
+At this point, you have created the basic components of a very small Linux-based operating system:
+
+'''Linux Kernel'''
+
+The kernel manages the computer's CPU, memory, hardware, and other fundamental resources.
+
+'''Initramfs'''
+
+The initramfs provides the initial userspace environment that the kernel loads during startup.
+
+'''GRUB'''
+
+GRUB is the bootloader responsible for loading the Linux kernel and initramfs.
+
+Together, these components provide the basic foundation required to boot a minimal Linux system.
+
+<blockquote>
+'''This guide creates a minimal learning system. A complete desktop Linux distribution requires many additional components such as systemd or another init system, networking, drivers, package management, a filesystem hierarchy, security configuration, desktop software, and installation tools.'''
+</blockquote>
