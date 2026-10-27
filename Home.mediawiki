@@ -10,4 +10,4 @@ Here you can find documentation, guides, release information, development resour
 https://zyphor-os.github.io/news/
 
 == 🌐 Documentation ==
-Website: https://zyphor-os.github.io
+https://zyphor-os.github.io
