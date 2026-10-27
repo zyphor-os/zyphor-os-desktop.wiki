@@ -1,0 +1,33 @@
+Zyphor OS was founded and developed by [https://www.facebook.com/mark.jason.penote.espelita/ Mark Jason Penote Espelita] on March 30, 2026 as an independent Linux operating system project focused on creating a practical, customizable, and community-driven desktop environment. The project grew from Mark Jason's work with Linux, Debian-based systems, programming, and system development into a complete operating system ecosystem. Built on the Linux kernel with a Debian-based userspace and foundations influenced by Kali Linux, Zyphor OS developed its own tools and infrastructure, including [[Zyphor-CLI|Zyphor CLI]], Zyphor App Registry, [[Zylearn|ZyLearn]], custom package repositories, and system utilities. Throughout 2026, Mark Jason continued developing and maintaining the project through numerous releases, improvements, package updates, documentation, and community contributions.
+
+A major milestone in Zyphor OS history was the introduction of Zyphor OS 2 — Ada Lovelace LTS, establishing the project's first Long Term Support release with five years of planned support. The project continued to evolve through regular releases, refreshed ISO images, new utilities such as ZyWin and ZyCamera Launcher, improved system management, and an expanding community ecosystem. Contributors joined the project in areas including testing, security, programming, documentation, and graphic design, while the Zyphor OS Wiki became a collaborative knowledge base where users and community members can create discussions, report errors, and improve technical articles. Today, Zyphor OS continues under Mark Jason Penote Espelita's development and direction as an independent open-source operating system project, with future releases and continued community development planned beyond the Ada Lovelace LTS generation.
+
+See who contributed to Zyphor OS: [https://github.com/zyphor-os/zyphor-os-desktop/blob/main/CONTRIBUTORS.md/ OFFICIAL CONTRIBUTORS AND CONTIRBUTIONS LIST]
+
+Here's a quick look at some of the major milestones in the Zyphor OS journey:
+
+📅 March 30, 2026 – First boot and initial codebase release.
+
+📅 March 31, 2026 – Released v0.0.1-beta, the very first beta version.
+
+📅 April 10, 2026 – Shared Zyphor OS with the Linux community and received positive feedback.
+
+📅 April 15, 2026 – Released v0.0.38-beta, the final beta version.
+
+📅 April 16, 2026 – Released v1.0.0, the first stable release.
+
+📅 May 22, 2026 – Introduced the new release versioning format: vx.x.x-yyyy.mm.dd-rx.
+
+📅 June 2–14, 2026 – Released v1.12.0-2026.06.14-r4, the final release of the legacy codebase.
+
+📅 June 3, 2026 – Welcomed the first open-source contributors for security testing and graphic design.
+
+📅 June 16, 2026 – Moved development to the new Zyphor OS GitHub Account, the first website documentation and released v1.13.0-2026.06.16-r5, the last v1 stable release.
+
+📅 June 30, 2026 – Released v2.0.0-2026.06.30-r6, the first LTS release, codenamed Ada Lovelace.
+
+📅 July 11, 2026 – Successfully ran the first Windows (.exe) application on Zyphor OS using Wine.
+
+📅 August 05, 2026 – Zyphor OS has been listed on the waiting list on [https://distrowatch.com/ Distrowatch].
+
+It's amazing to see how far this project has come in just a few months. Thank you to everyone who has supported, tested, contributed, and believed in Zyphor OS. More improvements are coming!
