@@ -7,13 +7,7 @@ The Zyphor OS Wiki is the community knowledge base for Zyphor OS — a Linux dis
 Here you can find documentation, guides, release information, development resources, troubleshooting information, and community discussions.
 
 == 📰 News ==
-[[News|Zyphor OS Official News and Updates]]
-
-== 📰 Latest News ==
-
-== October 19, 2026 - Monday (Philippine Standard Time) ==
-* Zyphor OS 3 "Bethany" LTS New Release Update https://white-opossum-308929.hostingersite.com/zyphor-os-wiki/index.php/Zyphor_OS_3_%22Bethany%22_LTS_%E2%80%94_New_Release_Update
-* Zyphor OS 2 "Ada Lovelace" LTS Reforged New Release Update https://white-opossum-308929.hostingersite.com/zyphor-os-wiki/index.php/Zyphor_OS_2_%22Ada_Lovelace%22_LTS_Reforged_%E2%80%94_New_Release_Update
+https://zyphor-os.github.io/news/
 
 == 🌐 Documentation ==
 Website: https://zyphor-os.github.io
