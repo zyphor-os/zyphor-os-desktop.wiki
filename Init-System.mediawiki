@@ -1,0 +1,137 @@
+== What is an Init System? ==
+
+An '''init system''' is one of the first programs started by the Linux kernel when the computer boots.
+
+Think of the init system as the '''person who opens the school every morning'''.
+
+When the school opens, someone needs to:
+
+* Turn on the lights.
+* Open the classrooms.
+* Start important equipment.
+* Make sure important services are running.
+* Keep things organized while the school is open.
+
+An init system does something similar for Linux. It helps start and manage the services that the operating system needs.
+
+=== What Happens When Linux Starts? ===
+
+When you press the power button, several things happen.
+
+A simplified version looks like this:
+
+'''Computer Hardware'''
+
+↓
+
+'''Bootloader'''
+
+↓
+
+'''Linux Kernel'''
+
+↓
+
+'''Init System'''
+
+↓
+
+'''System Services'''
+
+↓
+
+'''Applications'''
+
+The kernel starts the init system, and the init system begins starting the services needed by the operating system.
+
+=== What is the First Process? ===
+
+The init system normally becomes '''PID 1'''.
+
+'''PID''' means '''Process ID'''. Every running process on Linux has a process ID.
+
+The first userspace process is normally:
+
+<code>PID 1</code>
+
+The init system has a special responsibility because it is the first userspace process.
+
+You can check the process with:
+
+<code>ps -p 1 -o comm=</code>
+
+On many modern Linux distributions, the result will be:
+
+<code>systemd</code>
+
+=== systemd as an Init System ===
+
+Modern Linux distributions commonly use '''systemd''' as their init system.
+
+For example, Zyphor OS uses systemd to start and manage system services.
+
+systemd can:
+
+* Start services during boot.
+* Stop services during shutdown.
+* Restart failed services.
+* Manage background services.
+* Manage dependencies between services.
+* Start services when they are needed.
+* Keep track of running services.
+
+This is why you often use the <code>systemctl</code> command when managing services.
+
+For example:
+
+<code>sudo systemctl start apache2</code>
+
+This asks systemd to start the Apache service.
+
+=== Init System vs Kernel ===
+
+The kernel and init system have different jobs.
+
+'''Linux Kernel'''
+
+The kernel manages the computer's hardware and fundamental resources.
+
+'''Init System'''
+
+The init system starts and manages many of the services that run after the kernel has initialized the system.
+
+A simple way to remember:
+
+<blockquote>
+'''Kernel:''' "I manage the hardware and core resources."
+
+'''Init system:''' "I start and manage the services the operating system needs."
+
+</blockquote>
+
+=== A Simple Example ===
+
+Imagine starting your computer in the morning.
+
+The '''kernel''' is like the person who turns on the building's basic infrastructure.
+
+Then the '''init system''' arrives and says:
+
+<code>"Okay, let's start everything we need."</code>
+
+It starts things such as:
+
+* Networking
+* Login services
+* Audio services
+* Bluetooth
+* Desktop services
+* Other background programs
+
+After these services are ready, you can start using your computer normally.
+
+=== In Simple Words ===
+
+<blockquote>
+'''An init system is the program that starts and manages the operating system's services after the Linux kernel has started. On modern Linux systems such as Zyphor OS, systemd performs this role.'''
+</blockquote>
