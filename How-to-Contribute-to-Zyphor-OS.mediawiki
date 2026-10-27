@@ -1,0 +1,130 @@
+= How to Contribute to Zyphor OS =
+
+Want to help improve Zyphor OS? '''Awesome!'''
+
+There are many ways to contribute to the project. You can update existing packages, create new packages, fix bugs, improve documentation, test new releases, or add new features.
+
+== How to Contribute ==
+
+=== Step 1: Fork the Repository ===
+
+Start by forking the Zyphor OS Desktop repository on GitHub.
+
+<code>https://github.com/zyphor-os/zyphor-os-desktop</code>
+
+=== Step 2: Clone Your Fork ===
+
+After creating your fork, clone it to your computer.
+
+<pre>
+git clone https://github.com/YOUR_USERNAME/zyphor-os-desktop
+</pre>
+
+Replace <code>YOUR_USERNAME</code> with your GitHub username.
+
+=== Step 3: Open the Package Directory ===
+
+Enter the <code>/pkg</code> directory:
+
+<pre>
+cd zyphor-os-desktop/pkg
+</pre>
+
+This directory contains the packages maintained by the Zyphor OS project.
+
+=== Step 4: Find or Create a Package ===
+
+Find the package you want to update, or create a new package if you are adding software to Zyphor OS.
+
+For example:
+
+<code>pkg/v2/zylearn</code>
+
+=== Step 5: Make Your Changes ===
+
+Modify the package files, update the version when necessary, and make the required changes.
+
+Always test your changes before submitting them.
+
+=== Step 6: Commit and Push Your Changes ===
+
+After testing your changes, commit them to your Git repository and push them to your GitHub fork.
+
+<pre>
+git add .
+git commit -m "Update package"
+git push
+</pre>
+
+=== Step 7: Open a Pull Request ===
+
+After pushing your changes, open a '''Pull Request''' on GitHub.
+
+The Zyphor OS maintainers can then review your changes, request modifications if necessary, and merge the contribution into the project.
+
+== How to Test a Package ==
+
+The easiest way to test a Zyphor OS package is by installing '''Zyphor CLI'''.
+
+Zyphor CLI provides a command that can build packages for you:
+
+<pre>
+zyphor build package PACKAGE_NAME
+</pre>
+
+Replace <code>PACKAGE_NAME</code> with the name of the package you want to build.
+
+=== Example: Updating ZyLearn ===
+
+For example, if you are updating the <code>zylearn</code> package in the Ada Lovelace LTS release:
+
+'''Step 1:''' Enter the package directory.
+
+<pre>
+cd pkg/v2/zylearn
+</pre>
+
+'''Step 2:''' Update the package version in:
+
+<code>DEBIAN/control</code>
+
+'''Step 3:''' Edit the files you want to change.
+
+'''Step 4:''' Return to the package directory.
+
+<pre>
+cd ..
+</pre>
+
+'''Step 5:''' Build the package.
+
+<pre>
+zyphor build package zylearn
+</pre>
+
+'''Step 6:''' A <code>.deb</code> package will be generated and can then be installed and tested.
+
+== Important Testing Advice ==
+
+Always test your package in a '''virtual machine or another safe testing environment''' before installing it on your main system.
+
+This helps prevent package bugs or configuration problems from affecting your primary operating system.
+
+<blockquote>
+'''Tip:''' Test first, then submit your contribution. A well-tested package makes it easier for maintainers to review and merge your work.
+</blockquote>
+
+== Types of Contributions ==
+
+You can contribute to Zyphor OS in many different ways:
+
+* '''Package Development''' — Update existing packages or create new ones.
+* '''Bug Fixes''' — Find and fix problems in the operating system.
+* '''Documentation''' — Improve the Wiki, guides, and technical documentation.
+* '''Testing''' — Test packages, releases, and new features.
+* '''Features''' — Develop new functionality for Zyphor OS.
+* '''Community Support''' — Help other users understand and use Zyphor OS.
+
+<blockquote>
+'''Every contribution matters.''' Whether you fix a small documentation error or develop a major feature, your contribution can help make Zyphor OS better for everyone.
+</blockquote>
