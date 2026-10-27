@@ -11,6 +11,8 @@ Here you can find documentation, guides, release information, development resour
 Github: https://github.com/zyphor-os/zyphor-os-desktop <br>
 Wiki: https://github.com/zyphor-os/zyphor-os-desktop/wiki <br>
 News: https://zyphor-os.github.io/news/ <br>
+Website: https://zyphor-os.github.io <br>
+Documentation: https://zyphor-os.github.io/docs.html <br>
 
 Discord Server: https://discord.gg/WbHTnz3AS <br>
 Facebook Page: https://www.facebook.com/profile.php?id=61573426796629 <br>
