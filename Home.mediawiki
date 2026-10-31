@@ -10,6 +10,8 @@ Here you can find documentation, guides, release information, development resour
 October 29, 2026 <br>
 https://github.com/zyphor-os/zyphor-os-desktop/wiki/Zyphor-OS-3-%22Bethany%22-LTS:-bashrc-(Git-Branch-in-Terminal-Prompt)
 
+== News ==
+
 == Official Links ==
 
 Github: https://github.com/zyphor-os/zyphor-os-desktop <br>
