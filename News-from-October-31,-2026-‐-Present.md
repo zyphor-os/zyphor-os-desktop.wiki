@@ -1,4 +1,4 @@
-November 03, 20256 - Tuesday <br>
+November 03, 2026 - Tuesday <br>
 https://github.com/zyphor-os/zyphor-os-desktop/wiki/AI-Policy-Update
 
 October 31, 20256 - Saturday <br>
