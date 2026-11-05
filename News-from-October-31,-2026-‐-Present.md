@@ -1,5 +1,5 @@
 November 05, 2026 - Thusday <br>
-https://github.com/zyphor-os/zyphor-os-desktop/wiki/Zyphor-Command-Center-Update
+https://github.com/zyphor-os/zyphor-os-desktop/wiki/Zyphor-Command-Center-Update <br>
 https://github.com/zyphor-os/zyphor-os-desktop/wiki/GNOME-and-KDE-Plasma-Are-Now-Available
 
 November 03, 2026 - Tuesday <br>
