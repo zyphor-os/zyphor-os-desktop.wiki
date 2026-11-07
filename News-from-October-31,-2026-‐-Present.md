@@ -1,3 +1,6 @@
+November 07, 2026 - Saturday <br>
+https://github.com/zyphor-os/zyphor-os-desktop/wiki/New-Fresh-ISO-Build-Released-%E2%80%90-Nov.-07,-2026
+
 November 05, 2026 - Thusday <br>
 https://github.com/zyphor-os/zyphor-os-desktop/wiki/Zyphor-Command-Center-Update <br>
 https://github.com/zyphor-os/zyphor-os-desktop/wiki/GNOME-and-KDE-Plasma-Are-Now-Available <br>
