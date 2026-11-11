@@ -2,7 +2,7 @@
 
 Github: https://github.com/zyphor-os/zyphor-os-desktop <br>
 Wiki: https://github.com/zyphor-os/zyphor-os-desktop/wiki <br>
-News: https://zyphor-os.github.io/news/ <br>
+News: https://github.com/zyphor-os/zyphor-os-desktop/wiki/News-from-October-31,-2026-%E2%80%90-Present <br>
 Website: https://zyphor-os.github.io <br>
 Documentation: https://zyphor-os.github.io/docs.html <br>
 
