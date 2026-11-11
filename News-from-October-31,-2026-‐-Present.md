@@ -1,5 +1,5 @@
 November 11, 2026 - Wednesday <br>
-https://github.com/zyphor-os/zyphor-os-desktop/wiki/%F0%9F%9A%80-Zyphor-CLI-Update:-Improved-System-Cleaning-for-Ada-Lovelace-LTS-Reforged-and-Bethany-LTS!
+https://github.com/zyphor-os/zyphor-os-desktop/wiki/Zyphor-CLI-Update:-Improved-System-Cleaning-for-Ada-Lovelace-LTS-Reforged-and-Bethany-LTS
 
 November 09, 2026 - Monday <br>
 https://github.com/zyphor-os/zyphor-os-desktop/wiki/Zyphor-OS-2-%22Ada-Lovelace%22-LTS-Reforged:-Zyphor-Command-Center-Now-Installs-from-APT,-Snap,-and-Flatpak
