@@ -14,7 +14,7 @@ https://github.com/zyphor-os/zyphor-os-desktop/wiki/News-from-October-31,-2026-%
 == Latest News ==
 
 November 11, 2026 - Wednesday <br>
-https://github.com/zyphor-os/zyphor-os-desktop/wiki/%F0%9F%9A%80-Zyphor-CLI-Update:-Improved-System-Cleaning-for-Ada-Lovelace-LTS-Reforged-and-Bethany-LTS!
+https://github.com/zyphor-os/zyphor-os-desktop/wiki/Zyphor-CLI-Update:-Improved-System-Cleaning-for-Ada-Lovelace-LTS-Reforged-and-Bethany-LTS
 
 == Official Links ==
 
