@@ -1,5 +1,5 @@
 November 14, 2026 - Wednesday <br>
-https://github.com/zyphor-os/zyphor-os-desktop/wiki/NEW-ISO-IMAGES-AVAILABLE!
+https://github.com/zyphor-os/zyphor-os-desktop/wiki/NEW-ISO-IMAGES-AVAILABLE
 
 November 11, 2026 - Wednesday <br>
 https://github.com/zyphor-os/zyphor-os-desktop/wiki/Zyphor-CLI-Update:-Improved-System-Cleaning-for-Ada-Lovelace-LTS-Reforged-and-Bethany-LTS
