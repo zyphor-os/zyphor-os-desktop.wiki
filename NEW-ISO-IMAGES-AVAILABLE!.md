@@ -8,7 +8,7 @@
     <td>
       <strong><a href="https://github.com/markjasonespelita">Mark Jason Espelita</a></strong><br>
       Creator and Lead OS Maintainer<br>
-      <sub>Posted on October 31, 2026 - Saturday</sub>
+      <sub>Posted on November 14, 2026 - Saturday</sub>
     </td>
   </tr>
 </table>
