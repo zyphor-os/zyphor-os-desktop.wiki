@@ -13,11 +13,11 @@ https://github.com/zyphor-os/zyphor-os-desktop/wiki/News-from-October-31,-2026-%
 
 == Latest News ==
 
-November 14, 2026 - Wednesday <br>
-https://github.com/zyphor-os/zyphor-os-desktop/wiki/NEW-ISO-IMAGES-AVAILABLE
+November 17, 2026 - Tuesday <br>
+https://github.com/zyphor-os/zyphor-os-desktop/wiki/Fix-%E2%80%90-Hide-ble.sh-Command-Exit-Notifications
 
-== Policy Update Announcement ==
+== We also share general updates, announcements, and non-technical news on our official Facebook page https://www.facebook.com/profile.php?id=61573426796629 ==
 
-https://github.com/zyphor-os/zyphor-os-desktop/wiki/Policy-Update-Announcement
+== Policy Update Announcement https://github.com/zyphor-os/zyphor-os-desktop/wiki/Policy-Update-Announcement ==
 
 <img width="782" height="330" alt="Screenshot 2026-10-27 094835" src="https://github.com/user-attachments/assets/27840e13-f3e0-4bb7-8c7b-5521069a9f2d" />
