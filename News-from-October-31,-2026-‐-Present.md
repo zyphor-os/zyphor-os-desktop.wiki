@@ -1,3 +1,6 @@
+November 17, 2026 - Tuesday <br>
+https://github.com/zyphor-os/zyphor-os-desktop/wiki/Fix-%E2%80%90-Hide-ble.sh-Command-Exit-Notifications
+
 November 14, 2026 - Wednesday <br>
 https://github.com/zyphor-os/zyphor-os-desktop/wiki/NEW-ISO-IMAGES-AVAILABLE
 
