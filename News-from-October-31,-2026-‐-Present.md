@@ -1,4 +1,7 @@
-December 08, 2026 - Tuesday <br>
+December 17, 2026 - Thursday <br>
+https://github.com/zyphor-os/zyphor-os-desktop/wiki/Debian-Kernel-Update-v6.12.122-deb13
+
+ecember 08, 2026 - Tuesday <br>
 https://github.com/zyphor-os/zyphor-os-desktop/wiki/Debian-Kernel-Update-v6.12.121-deb13
 
 November 17, 2026 - Tuesday <br>
