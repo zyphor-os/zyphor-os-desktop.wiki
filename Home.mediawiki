@@ -21,6 +21,4 @@ https://github.com/zyphor-os/zyphor-os-desktop/wiki/Packages-List-And-Status
 
 == We also share general updates, announcements, and non-technical news on our official Facebook page https://www.facebook.com/profile.php?id=61573426796629 ==
 
-== Policy Update Announcement https://github.com/zyphor-os/zyphor-os-desktop/wiki/Policy-Update-Announcement ==
-
 <img width="782" height="330" alt="Screenshot 2026-10-27 094835" src="https://github.com/user-attachments/assets/27840e13-f3e0-4bb7-8c7b-5521069a9f2d" />
