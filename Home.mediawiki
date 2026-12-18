@@ -17,7 +17,9 @@ December 17, 2026 - Thursday <br>
 https://github.com/zyphor-os/zyphor-os-desktop/wiki/Debian-Kernel-Update-v6.12.122-deb13
 
 == Packages List and Status ==
-https://github.com/zyphor-os/zyphor-os-desktop/wiki/Packages-List-And-Status
+
+See README.md here: <br>
+https://github.com/zyphor-os/zyphor-os.github.io
 
 == We also share general updates, announcements, and non-technical news on our official Facebook page https://www.facebook.com/profile.php?id=61573426796629 ==
 
